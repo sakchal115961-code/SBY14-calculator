@@ -137,7 +137,7 @@
     .pallet-cube .txt { font-size: 9px; font-weight: 800; color: #60a5fa; }
 
     .layer-column { width: 100%; height: 100%; display: flex; flex-direction: column-reverse; gap: 2px; }
-    .layer-bar { width: 100%; flex: 1; border-radius: 3px; font-size: 8px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .layer-bar { width: 100%; flex: 1; border-radius: 3px; font-size: 7px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
     .layer-bar.active { background: var(--primary); color: #ffffff; }
     .layer-bar.inactive { background: #e2e8f0; color: #94a3b8; }
 
@@ -235,7 +235,7 @@
       <div class="section-tag">ขนาดบรรจุภัณฑ์ที่เลือก (SIZE)</div>
       <div class="sku-card-single">
         <span class="title">ขนาด 200</span>
-        <span class="spec">2,352 ขวด / พาเลท</span>
+        <span class="spec">3,528 ขวด / พาเลท</span>
       </div>
 
       <div class="section-tag">ยอดผลิตเป้าหมาย (ขวด)</div>
@@ -272,7 +272,7 @@
     <!-- 4 Visual Cards -->
     <div class="vis-box">
       <div class="vis-header">
-        <span class="badge" id="skuSpecLabel">49 ขวด/กล่อง · 6 กล่อง/ชั้น · 8 ชั้น/พาเลท (2,352 ขวด/พาเลท)</span>
+        <span class="badge" id="skuSpecLabel">49 ขวด/กล่อง · 6 กล่อง/ชั้น · 12 ชั้น/พาเลท (3,528 ขวด/พาเลท)</span>
       </div>
 
       <div class="vis-grid">
@@ -345,7 +345,7 @@
           <tr>
             <td style="font-weight: 800;">พาเลทเต็ม (Full Pallets)</td>
             <td style="text-align: center;" id="tblPalletUnits">0 พาเลท</td>
-            <td style="text-align: right;" id="tblPalletCap">2,352 ขวด</td>
+            <td style="text-align: right;" id="tblPalletCap">3,528 ขวด</td>
             <td style="text-align: right; font-weight: 800;" id="tblPalletTotal">0</td>
           </tr>
           <tr>
@@ -410,11 +410,11 @@
 
     const spec = {
       name: 'ขนาด 200',
-      layerPerPal: 8,
+      layerPerPal: 12,
       boxPerLayer: 6,
       btlPerBox: 49,
-      boxesPerPal: 48,
-      btlPerPal: 2352
+      boxesPerPal: 72,
+      btlPerPal: 3528
     };
 
     const volumeSlider = document.getElementById('volumeSlider');
@@ -451,7 +451,7 @@
       const totalDemand = Math.max(0, parseInt(volumeInput.value) || 0);
 
       const btlPerLayer = spec.boxPerLayer * spec.btlPerBox; // 294 ขวด/ชั้น
-      const btlPerPal = spec.btlPerPal;                      // 2,352 ขวด/พาเลท
+      const btlPerPal = spec.btlPerPal;                      // 3,528 ขวด/พาเลท
 
       const fullPallets = Math.floor(totalDemand / btlPerPal);
       const remAfterPallets = totalDemand % btlPerPal;
@@ -519,7 +519,7 @@
       sheetTableBody.innerHTML = '';
       let palletIndex = 1;
 
-      // พาเลทเต็ม (48 ลัง = 2,352 ขวด)
+      // พาเลทเต็ม (72 ลัง = 3,528 ขวด)
       for (let i = 1; i <= fullPallets; i++) {
         const tr = document.createElement('tr');
         tr.innerHTML = `
